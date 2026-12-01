@@ -1,0 +1,53 @@
+{
+  "id": "Wf2OrderHook0001",
+  "name": "New order webhook",
+  "active": true,
+  "nodes": [
+    {
+      "id": "b1",
+      "name": "Order received",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "0f6c1d9e-1111-4222-8333-444455556666",
+      "parameters": { "httpMethod": "POST", "path": "shop-orders-in", "responseMode": "onReceived" }
+    },
+    {
+      "id": "b2",
+      "name": "Keep the fields we need",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 0],
+      "parameters": {}
+    },
+    {
+      "id": "b3",
+      "name": "Save order",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [440, 0],
+      "onError": "continueErrorOutput",
+      "parameters": {},
+      "credentials": { "postgres": { "id": "cred-0004", "name": "Orders DB" } }
+    },
+    {
+      "id": "b4",
+      "name": "Tell the team",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [660, 100],
+      "parameters": {},
+      "credentials": { "telegramApi": { "id": "cred-0005", "name": "Alerts bot" } }
+    }
+  ],
+  "connections": {
+    "Order received": { "main": [[{ "node": "Keep the fields we need", "type": "main", "index": 0 }]] },
+    "Keep the fields we need": { "main": [[{ "node": "Save order", "type": "main", "index": 0 }]] },
+    "Save order": { "main": [[], [{ "node": "Tell the team", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1", "saveExecutionProgress": false, "executionTimeout": 120 },
+  "pinData": {
+    "Order received": [{ "json": { "body": { "order": 1001, "customer": "alice@example.com" } } }]
+  },
+  "shared": [{ "role": "workflow:owner", "project": { "name": "Example Owner <owner@example.com>", "type": "personal" } }]
+}

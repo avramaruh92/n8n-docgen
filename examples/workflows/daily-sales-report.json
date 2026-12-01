@@ -1,0 +1,114 @@
+{
+  "id": "Wf1DailyReport01",
+  "name": "Daily sales report",
+  "active": true,
+  "nodes": [
+    {
+      "id": "a1",
+      "name": "Every morning",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0],
+      "parameters": {
+        "rule": {
+          "interval": [
+            { "field": "days", "triggerAtHour": 7, "triggerAtMinute": 30 },
+            { "field": "cronExpression", "expression": "0 18 * * 5" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "name": "Get yesterday's orders",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [220, 0],
+      "parameters": {
+        "url": "https://api.example.com/v1/orders?since=yesterday",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "credentials": { "httpHeaderAuth": { "id": "cred-0001", "name": "Shop API" } }
+    },
+    {
+      "id": "a3",
+      "name": "Any orders?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [440, 0],
+      "parameters": {}
+    },
+    {
+      "id": "a4",
+      "name": "Sum by product",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [660, -100],
+      "parameters": { "jsCode": "return items;" }
+    },
+    {
+      "id": "a5",
+      "name": "Post to #sales",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [880, -100],
+      "parameters": {},
+      "credentials": { "slackApi": { "id": "cred-0002", "name": "Team Slack" } }
+    },
+    {
+      "id": "a6",
+      "name": "Post \"no sales\"",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [660, 100],
+      "parameters": {},
+      "credentials": { "slackApi": { "id": "cred-0002", "name": "Team Slack" } }
+    },
+    {
+      "id": "a7",
+      "name": "Old email report",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [880, 100],
+      "disabled": true,
+      "notes": "Replaced by Slack, kept for a month.",
+      "parameters": {},
+      "credentials": { "smtp": { "id": "cred-0003", "name": "Mail relay" } }
+    },
+    {
+      "id": "a8",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [0, -260],
+      "parameters": {
+        "content": "## Daily sales report\nRuns at 07:30, plus a weekly summary on Friday evening.\nOwner: the sales ops team."
+      }
+    }
+  ],
+  "connections": {
+    "Every morning": { "main": [[{ "node": "Get yesterday's orders", "type": "main", "index": 0 }]] },
+    "Get yesterday's orders": { "main": [[{ "node": "Any orders?", "type": "main", "index": 0 }]] },
+    "Any orders?": {
+      "main": [
+        [{ "node": "Sum by product", "type": "main", "index": 0 }],
+        [{ "node": "Post \"no sales\"", "type": "main", "index": 0 }]
+      ]
+    },
+    "Sum by product": { "main": [[{ "node": "Post to #sales", "type": "main", "index": 0 }]] },
+    "Post \"no sales\"": { "main": [[{ "node": "Old email report", "type": "main", "index": 0 }]] }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "Wf3ErrorAlert001",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": true,
+    "timezone": "America/New_York",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "tags": [{ "id": "t1", "name": "reports" }, { "id": "t2", "name": "sales" }],
+  "pinData": {},
+  "meta": { "templateCredsSetupCompleted": true }
+}

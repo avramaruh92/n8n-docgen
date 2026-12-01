@@ -1,0 +1,59 @@
+{
+  "name": "n8n-docgen",
+  "version": "1.0.0",
+  "description": "Readable n8n workflows in git: a Markdown page with a Mermaid diagram for every exported workflow, checked in CI.",
+  "license": "MIT",
+  "author": "Avram Aruh",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/avramaruh92/n8n-docgen.git"
+  },
+  "homepage": "https://github.com/avramaruh92/n8n-docgen#readme",
+  "bugs": {
+    "url": "https://github.com/avramaruh92/n8n-docgen/issues"
+  },
+  "type": "module",
+  "bin": {
+    "n8n-docgen": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/*.test.ts",
+    "examples": "node src/cli.ts examples/workflows --out examples/docs --title \"Example workflows\"",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "n8n",
+    "workflow",
+    "documentation",
+    "docs",
+    "mermaid",
+    "markdown",
+    "gitops",
+    "github-action",
+    "automation",
+    "cli"
+  ],
+  "dependencies": {
+    "pasteproof": "1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "7.0.2"
+  }
+}

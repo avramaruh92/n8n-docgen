@@ -1,0 +1,66 @@
+{
+  "id": "Wf4SupportAgent1",
+  "name": "Support chat agent",
+  "active": false,
+  "nodes": [
+    {
+      "id": "d1",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [0, 0],
+      "webhookId": "9a8b7c6d-1111-4222-8333-444455556666",
+      "parameters": {}
+    },
+    {
+      "id": "d2",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [220, 0],
+      "parameters": {}
+    },
+    {
+      "id": "d3",
+      "name": "Chat model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [120, 220],
+      "parameters": {},
+      "credentials": { "openAiApi": { "id": "cred-0006", "name": "OpenAI" } }
+    },
+    {
+      "id": "d4",
+      "name": "Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [240, 220],
+      "parameters": {}
+    },
+    {
+      "id": "d5",
+      "name": "Look up order",
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [360, 220],
+      "parameters": { "url": "https://api.example.com/v1/orders/{id}" },
+      "credentials": { "httpHeaderAuth": { "id": "cred-0001", "name": "Shop API" } }
+    },
+    {
+      "id": "d6",
+      "name": "Help center search",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2,
+      "position": [480, 220],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Chat model": { "ai_languageModel": [[{ "node": "AI Agent", "type": "ai_languageModel", "index": 0 }]] },
+    "Memory": { "ai_memory": [[{ "node": "AI Agent", "type": "ai_memory", "index": 0 }]] },
+    "Look up order": { "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]] },
+    "Help center search": { "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]] },
+    "When chat message received": { "main": [[{ "node": "AI Agent", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

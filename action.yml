@@ -1,0 +1,59 @@
+name: n8n-docgen
+description: Keep a Markdown page with a Mermaid diagram for every exported n8n workflow, and fail CI when the docs fall behind.
+author: Avram Aruh
+branding:
+  icon: book-open
+  color: orange
+
+inputs:
+  path:
+    description: Folder with the exported workflow JSON files (searched recursively).
+    default: "."
+  out:
+    description: Folder for the Markdown pages.
+    default: docs/workflows
+  mode:
+    description: "check: fail when pages are missing or out of date (default). write: write the pages, for a later commit step."
+    default: check
+  scrub:
+    description: "true: replace hostnames, IPs, emails, URL tokens and webhook paths with placeholders (uses pasteproof)."
+    default: "false"
+  deny:
+    description: With scrub, comma-separated words to replace too (names, domains). Pass a secret to keep the list private.
+    default: ""
+  keep:
+    description: With scrub, comma-separated values to leave alone.
+    default: ""
+  title:
+    description: Title of the index page.
+    default: n8n workflows
+
+runs:
+  using: composite
+  steps:
+    - name: Install pasteproof for scrub
+      if: inputs.scrub == 'true'
+      shell: bash
+      run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund --prefix "$GITHUB_ACTION_PATH"
+    - name: Generate or check workflow docs
+      shell: bash
+      env:
+        N8N_DOCGEN_DENY: ${{ inputs.deny }}
+        DOCGEN_PATH: ${{ inputs.path }}
+        DOCGEN_OUT: ${{ inputs.out }}
+        DOCGEN_MODE: ${{ inputs.mode }}
+        DOCGEN_SCRUB: ${{ inputs.scrub }}
+        DOCGEN_KEEP: ${{ inputs.keep }}
+        DOCGEN_TITLE: ${{ inputs.title }}
+      run: |
+        args=("$DOCGEN_PATH" --out "$DOCGEN_OUT" --title "$DOCGEN_TITLE")
+        case "$DOCGEN_MODE" in
+          check) args+=(--check --format github) ;;
+          write) ;;
+          *) echo "::error title=n8n-docgen::mode must be check or write"; exit 2 ;;
+        esac
+        if [ "$DOCGEN_SCRUB" = "true" ]; then
+          args+=(--scrub)
+          if [ -n "$DOCGEN_KEEP" ]; then args+=(--keep "$DOCGEN_KEEP"); fi
+        fi
+        node "$GITHUB_ACTION_PATH/dist/cli.js" "${args[@]}"

@@ -1,0 +1,29 @@
+{
+  "id": "Wf3ErrorAlert001",
+  "name": "Error alert",
+  "active": true,
+  "nodes": [
+    {
+      "id": "c1",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "parameters": {}
+    },
+    {
+      "id": "c2",
+      "name": "Send alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [220, 0],
+      "parameters": {},
+      "credentials": { "telegramApi": { "id": "cred-0005", "name": "Alerts bot" } }
+    }
+  ],
+  "connections": {
+    "Error Trigger": { "main": [[{ "node": "Send alert", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1", "saveDataSuccessExecution": "all", "saveDataErrorExecution": "all" },
+  "tags": ["monitoring"]
+}

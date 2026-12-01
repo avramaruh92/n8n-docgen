@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: dist/ is committed and up to date
+        run: git diff --exit-code --stat -- dist/ && test -z "$(git status --porcelain -- dist/)"
+      - run: npm test
+
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Sample docs are up to date (runs this repo's action)
+        uses: ./
+        with:
+          path: examples/workflows
+          out: examples/docs
+          title: Example workflows
+      - name: Scrub mode runs
+        uses: ./
+        with:
+          path: examples/workflows
+          out: ${{ runner.temp }}/scrubbed
+          mode: write
+          scrub: "true"
+      - name: pasteproof scans the repo clean
+        uses: avramaruh92/pasteproof@v1.0.0
