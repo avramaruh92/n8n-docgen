@@ -5,6 +5,8 @@
 [![ci](https://github.com/avramaruh92/n8n-docgen/actions/workflows/ci.yml/badge.svg)](https://github.com/avramaruh92/n8n-docgen/actions/workflows/ci.yml)
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+![n8n-docgen writing pages for four workflows, then catching a changed schedule with --check](assets/demo.gif)
+
 Runs locally and in GitHub Actions. No network, no telemetry, no n8n instance needed.
 
 ## Quick start
