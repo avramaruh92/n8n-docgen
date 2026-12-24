@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>n8n-docgen: hand over an n8n workflow</title>
+<meta name="description" content="Drop an n8n workflow export. Get the flow diagram, the credentials your client must create, and what to fix before you send it. Runs in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e3a8a'/%3E%3Cpath d='M8 16h6m0 0c4 0 3-6 9-6m-9 6c4 0 3 6 9 6' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="screen">
+  <h1>n8n-docgen</h1>
+  <p class="pitch">Hand over an n8n workflow your client can understand.</p>
+  <p class="local"><span class="dot" aria-hidden="true"></span>Runs in your browser. Your workflow never leaves this page.</p>
+</header>
+
+<main>
+  <section id="start" class="screen">
+    <div id="drop" class="drop">
+      <p class="drop-title">Drop a workflow export here</p>
+      <p class="hint">In n8n: workflow menu, then Download. A file from <code>n8n export:workflow --all</code> works too.</p>
+      <div class="actions">
+        <button id="choose" type="button">Choose a file</button>
+        <button id="example" type="button" class="ghost">Try an example</button>
+      </div>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+    </div>
+    <label class="paste">Or paste the JSON
+      <textarea id="paste" rows="4" spellcheck="false" autocomplete="off"></textarea>
+    </label>
+  </section>
+  <p id="error" class="error screen" role="alert" hidden></p>
+
+  <article id="result" hidden>
+    <div class="bar screen">
+      <label id="pick-label">Workflow <select id="pick"></select></label>
+      <div class="actions">
+        <button id="print" type="button">Print or save as PDF</button>
+        <button id="copy" type="button" class="ghost">Copy Markdown</button>
+        <button id="again" type="button" class="ghost">Load another</button>
+      </div>
+    </div>
+
+    <h2 id="name" class="name" tabindex="-1"></h2>
+
+    <section id="warnings" class="warnings screen" aria-labelledby="warnings-title">
+      <h3 id="warnings-title"></h3>
+      <ul id="warning-list"></ul>
+    </section>
+
+    <section>
+      <h3>Flow</h3>
+      <div id="flow" class="flow" tabindex="0" role="group" aria-label="Flow diagram"></div>
+    </section>
+
+    <section>
+      <h3>What starts it</h3>
+      <ul id="triggers" class="triggers"></ul>
+    </section>
+
+    <section>
+      <h3>Credentials to create</h3>
+      <div id="credentials"></div>
+    </section>
+  </article>
+</main>
+
+<footer class="screen">
+  <p>Also a CLI and a GitHub Action: <code>npx n8n-docgen workflows</code></p>
+  <p><a href="https://github.com/avramaruh92/n8n-docgen">Source on GitHub</a> &middot; MIT &middot; <a href="licenses.txt">Licences</a></p>
+  <p>An independent project, not affiliated with or endorsed by n8n GmbH.</p>
+</footer>
+</body>
+</html>

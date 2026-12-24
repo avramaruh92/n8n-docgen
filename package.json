@@ -1,7 +1,7 @@
 {
   "name": "n8n-docgen",
   "version": "1.0.0",
-  "description": "Readable n8n workflows in git: a Markdown page with a Mermaid diagram for every exported workflow, checked in CI.",
+  "description": "Hand over an n8n workflow your client can understand: the flow diagram, what starts it and the credentials to create, from the exported JSON. Browser page, CLI and GitHub Action.",
   "license": "MIT",
   "author": "Avram Aruh",
   "repository": {
@@ -32,10 +32,11 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p site/tsconfig.json",
     "test": "node --test test/*.test.ts",
     "examples": "node src/cli.ts examples/workflows --out examples/docs --title \"Example workflows\"",
-    "prepublishOnly": "npm run build && npm test"
+    "prepublishOnly": "npm run build && npm test",
+    "build:site": "node scripts/build-site.ts"
   },
   "keywords": [
     "n8n",
@@ -53,7 +54,10 @@
     "pasteproof": "1.0.0"
   },
   "devDependencies": {
+    "@mermaid-js/diagram-flowchart": "13.0.0",
+    "@mermaid-js/mermaid-base": "13.0.0",
     "@types/node": "22.20.5",
+    "esbuild": "0.28.2",
     "typescript": "7.0.2"
   }
 }

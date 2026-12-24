@@ -5,18 +5,21 @@ import { isStickyNote, shortType, type N8nWorkflow } from "./workflow.ts";
 
 /** Mermaid entity codes, so any node name is a safe label. */
 export function mermaidLabel(text: string): string {
-  return text
+  const label = text
     .replace(/#/g, "#35;")
     .replace(/"/g, "#quot;")
     .replace(/&/g, "#amp;")
     .replace(/</g, "#lt;")
     .replace(/>/g, "#gt;")
     .replace(/`/g, "#96;")
+    .replace(/%%/g, "#37;#37;") // %%{init}%% is a directive even inside quotes
     .replace(/[\r\n]+/g, " ");
+  return label || " ";
 }
 
+/** Connection types come from the file, so only letters, digits, spaces and _ stay. */
 function edgeLabel(text: string): string {
-  return text.replace(/[|"<>#&`\r\n]/g, " ").trim();
+  return text.replace(/[^\p{L}\p{N}_ ]+/gu, " ").trim() || "link";
 }
 
 function outputLabel(type: string, index: number, outputs: number, errorOutput: boolean): string {
@@ -50,7 +53,7 @@ export function mermaid(wf: N8nWorkflow): string {
           const to = ids.get(target?.node);
           if (!to) continue;
           if (connType === "main") {
-            const label = edgeLabel(outputLabel(type, index, outputs.length, n.onError === "continueErrorOutput"));
+            const label = outputLabel(type, index, outputs.length, n.onError === "continueErrorOutput");
             lines.push(label ? `  ${from} -->|${label}| ${to}` : `  ${from} --> ${to}`);
           } else {
             // AI sub-nodes (model, memory, tools) plug into their parent node.

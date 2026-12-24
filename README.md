@@ -1,29 +1,26 @@
 # n8n-docgen
 
-**Readable n8n workflows in git.** Turn every exported workflow JSON into a Markdown page with a Mermaid diagram, its triggers, credentials and execution settings, and fail CI when the docs fall behind.
+**Hand over an n8n workflow your client can understand.** Turn the export into one clear page: the flow diagram, what starts it, and the credentials to create.
+
+**[Open it in your browser](https://avramaruh92.github.io/n8n-docgen/)**: drop the export, print the page or save it as a PDF. Your workflow never leaves the page. <!-- pasteproof-ignore -->
+
+![Dropping an n8n export on the page: warnings to fix, the flow, the credentials to create, then the printed page for the client](assets/handover.gif)
 
 [![ci](https://github.com/avramaruh92/n8n-docgen/actions/workflows/ci.yml/badge.svg)](https://github.com/avramaruh92/n8n-docgen/actions/workflows/ci.yml)
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-![n8n-docgen writing pages for four workflows, then catching a changed schedule with --check](assets/demo.gif)
+## Hand over a workflow
 
-Runs locally and in GitHub Actions. No network, no telemetry, no n8n instance needed.
+1. In n8n, open the workflow menu and choose **Download**.
+2. Drop the file on [the page](https://avramaruh92.github.io/n8n-docgen/). <!-- pasteproof-ignore -->
+3. Fix what it flags: pinned test data, owner names and emails in the export, no error workflow.
+4. Print it or save it as a PDF for your client. The warnings stay out of the printed page. **Copy Markdown** gives you the full page for a wiki or a repo.
 
-## Quick start
-
-```bash
-# Pages for every workflow JSON under workflows/, written to docs/workflows/
-npx n8n-docgen workflows
-
-# In CI: exit 1 when a page is missing or out of date
-npx n8n-docgen workflows --check
-```
-
-Needs Node 22.18 or newer. Works with the editor's "Download" file and with `n8n export:workflow` (one workflow per file, or `--all` in one file).
+A file from `n8n export:workflow --all` works too: pick a workflow from the list.
 
 ## What you get
 
-One page per workflow and an index ([see the examples](examples/docs/README.md)). Here is the top of [`daily-sales-report.md`](examples/docs/daily-sales-report.md):
+One page per workflow ([see the examples](examples/docs/README.md)). Here is the top of [`daily-sales-report.md`](examples/docs/daily-sales-report.md):
 
 > # Daily sales report
 >
@@ -70,7 +67,23 @@ Each page has:
 - **Warnings**: pinned data and owner data in the export, both of which can carry real records and emails into git.
 - **Nodes** with their types and notes, and the canvas's **sticky notes**.
 
-## Your text stays
+## Keep the docs in git
+
+The same pages from the command line, for every workflow in a folder:
+
+```bash
+# Pages for every workflow JSON under workflows/, written to docs/workflows/
+npx n8n-docgen workflows
+
+# In CI: exit 1 when a page is missing or out of date
+npx n8n-docgen workflows --check
+```
+
+![n8n-docgen writing pages for four workflows, then catching a changed schedule with --check](assets/demo.gif)
+
+Needs Node 22.18 or newer. Runs locally and in GitHub Actions: no network, no telemetry, no n8n instance needed.
+
+### Your text stays
 
 Generated text sits between two marker comments. Write above or below them: a runbook, links, who owns the workflow. Every run replaces only what is between the markers.
 
@@ -83,7 +96,7 @@ Restart the shop sync first.
 <!-- n8n-docgen:end -->
 ```
 
-## GitHub Action
+### GitHub Action
 
 Fail the pull request when someone exports a workflow and forgets the docs:
 
@@ -109,7 +122,7 @@ Or write the pages in CI and commit them with the step of your choice:
 
 Inputs: `path`, `out`, `mode` (`check` or `write`), `scrub`, `deny`, `keep`, `title`.
 
-## Scrub before you publish
+### Scrub before you publish
 
 Public repo, private infrastructure? `--scrub` runs every page through [pasteproof](https://github.com/avramaruh92/pasteproof) and swaps hostnames, IPs, emails, URL tokens and webhook paths for consistent placeholders (`HOST_1`, `PRIVATE_2`). Add your own names and domains with `--deny`.
 
@@ -121,7 +134,7 @@ npx n8n-docgen workflows --scrub --deny mycompany,mydomain.com
 
 In the Action, pass the deny list as a secret: `scrub: "true"` and `deny: ${{ secrets.DOCGEN_DENY }}`.
 
-## Options
+### Options
 
 | Option | Default | |
 | --- | --- | --- |

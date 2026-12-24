@@ -227,18 +227,28 @@ export function settings(wf: N8nWorkflow): SettingInfo[] {
 
 const OWNER_KEYS = ["shared", "homeProject", "ownedBy", "owner", "createdBy", "updatedBy"];
 
+/** Names of nodes with pinned test data in the export. */
+export function pinnedNodes(wf: N8nWorkflow): string[] {
+  return Object.keys(wf.pinData ?? {});
+}
+
+/** Export fields that can hold user names and emails. */
+export function ownerFields(wf: N8nWorkflow): string[] {
+  return OWNER_KEYS.filter((k) => {
+    const v = wf[k];
+    return v !== undefined && v !== null && !(Array.isArray(v) && v.length === 0);
+  });
+}
+
 export function warnings(wf: N8nWorkflow): string[] {
   const out: string[] = [];
-  const pinned = Object.keys(wf.pinData ?? {});
+  const pinned = pinnedNodes(wf);
   if (pinned.length > 0) {
     out.push(
       `Pinned data on ${pinned.length} node${pinned.length === 1 ? "" : "s"} (${pinned.join(", ")}). Pinned test data is exported with the workflow and can hold real records. Unpin it before you commit.`,
     );
   }
-  const owner = OWNER_KEYS.filter((k) => {
-    const v = wf[k];
-    return v !== undefined && v !== null && !(Array.isArray(v) && v.length === 0);
-  });
+  const owner = ownerFields(wf);
   if (owner.length > 0) {
     out.push(
       `Owner data in the export (${owner.map((k) => `\`${k}\``).join(", ")}). It can hold user names and emails. Export without it or strip it before you commit.`,

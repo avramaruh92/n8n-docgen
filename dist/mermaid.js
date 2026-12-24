@@ -3,17 +3,20 @@ import { isTriggerNode } from "./describe.js";
 import { isStickyNote, shortType } from "./workflow.js";
 /** Mermaid entity codes, so any node name is a safe label. */
 export function mermaidLabel(text) {
-    return text
+    const label = text
         .replace(/#/g, "#35;")
         .replace(/"/g, "#quot;")
         .replace(/&/g, "#amp;")
         .replace(/</g, "#lt;")
         .replace(/>/g, "#gt;")
         .replace(/`/g, "#96;")
+        .replace(/%%/g, "#37;#37;") // %%{init}%% is a directive even inside quotes
         .replace(/[\r\n]+/g, " ");
+    return label || " ";
 }
+/** Connection types come from the file, so only letters, digits, spaces and _ stay. */
 function edgeLabel(text) {
-    return text.replace(/[|"<>#&`\r\n]/g, " ").trim();
+    return text.replace(/[^\p{L}\p{N}_ ]+/gu, " ").trim() || "link";
 }
 function outputLabel(type, index, outputs, errorOutput) {
     if (errorOutput && index === outputs - 1)
@@ -48,7 +51,7 @@ export function mermaid(wf) {
                     if (!to)
                         continue;
                     if (connType === "main") {
-                        const label = edgeLabel(outputLabel(type, index, outputs.length, n.onError === "continueErrorOutput"));
+                        const label = outputLabel(type, index, outputs.length, n.onError === "continueErrorOutput");
                         lines.push(label ? `  ${from} -->|${label}| ${to}` : `  ${from} --> ${to}`);
                     }
                     else {

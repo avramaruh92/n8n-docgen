@@ -33,5 +33,9 @@ export declare function isTriggerNode(node: N8nNode): boolean;
 /** Names and types only. Credential IDs are never read. */
 export declare function credentials(wf: N8nWorkflow): CredentialInfo[];
 export declare function settings(wf: N8nWorkflow): SettingInfo[];
+/** Names of nodes with pinned test data in the export. */
+export declare function pinnedNodes(wf: N8nWorkflow): string[];
+/** Export fields that can hold user names and emails. */
+export declare function ownerFields(wf: N8nWorkflow): string[];
 export declare function warnings(wf: N8nWorkflow): string[];
 export declare function describe(wf: N8nWorkflow): Description;
