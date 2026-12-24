@@ -104,7 +104,7 @@ Fail the pull request when someone exports a workflow and forgets the docs:
 
 ```yaml
 - uses: actions/checkout@v5
-- uses: avramaruh92/n8n-docgen@v1.1.0
+- uses: avramaruh92/n8n-docgen@v1.2.0
   with:
     path: workflows          # where the JSON files are
     out: docs/workflows      # where the pages go
@@ -113,7 +113,7 @@ Fail the pull request when someone exports a workflow and forgets the docs:
 Or write the pages in CI and commit them with the step of your choice:
 
 ```yaml
-- uses: avramaruh92/n8n-docgen@v1.1.0
+- uses: avramaruh92/n8n-docgen@v1.2.0
   with:
     path: workflows
     mode: write
