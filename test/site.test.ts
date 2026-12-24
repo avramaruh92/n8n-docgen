@@ -83,7 +83,7 @@ test("page warnings: pinned data, owner data and no error workflow, never their 
   assert.deepEqual(v.warnings.map((w) => w.title), ["Pinned data on 1 node", "Owner data in the export", "No error workflow"]);
   assert.match(v.warnings[0]!.detail, /Order received/);
   assert.ok(!JSON.stringify(v).includes("@example.com"));
-  assert.deepEqual(viewOf(example("daily-sales-report"), "x.json").warnings, []);
+  assert.deepEqual(viewOf(example("daily-sales-report"), "x.json").warnings.map((w) => w.title), ["1 disabled node in an active workflow"]);
   // A workflow that handles errors for others does not need one itself.
   assert.deepEqual(viewOf(example("error-alert"), "x.json").warnings, []);
 });

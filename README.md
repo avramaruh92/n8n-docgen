@@ -13,7 +13,7 @@
 
 1. In n8n, open the workflow menu and choose **Download**.
 2. Drop the file on [the page](https://avramaruh92.github.io/n8n-docgen/). <!-- pasteproof-ignore -->
-3. Fix what it flags: pinned test data, owner names and emails in the export, no error workflow.
+3. Fix what it flags: pinned test data, owner names and emails in the export, disabled nodes in an active workflow, no error workflow.
 4. Print it or save it as a PDF for your client. The warnings stay out of the printed page. **Copy Markdown** gives you the full page for a wiki or a repo.
 
 A file from `n8n export:workflow --all` works too: pick a workflow from the list.
@@ -30,6 +30,8 @@ One page per workflow ([see the examples](examples/docs/README.md)). Here is the
 > | Nodes | 7 |
 > | Tags | reports, sales |
 > | Error workflow | [Error alert](examples/docs/error-alert.md) |
+>
+> **Warning:** Disabled node in an active workflow (Old email report). Runs skip it without an error. Turn it on, or delete it if no longer needed.
 
 ```mermaid
 flowchart LR
@@ -64,7 +66,7 @@ Each page has:
 - **Credentials**: name, type and the nodes that use them. Credential IDs are never read.
 - **Error workflow**: set or not, linked to its page when it lives in the same folder.
 - **Execution data**: saved successful, failed and manual runs, progress, timeout, timezone, who can call it.
-- **Warnings**: pinned data and owner data in the export, both of which can carry real records and emails into git.
+- **Warnings**: pinned data and owner data in the export, both of which can carry real records and emails into git, and disabled nodes in an active workflow, which runs skip without an error.
 - **Nodes** with their types and notes, and the canvas's **sticky notes**.
 
 ## Keep the docs in git

@@ -37,5 +37,7 @@ export declare function settings(wf: N8nWorkflow): SettingInfo[];
 export declare function pinnedNodes(wf: N8nWorkflow): string[];
 /** Export fields that can hold user names and emails. */
 export declare function ownerFields(wf: N8nWorkflow): string[];
+/** Disabled nodes of an active workflow: easy to forget, because runs skip them without an error. */
+export declare function disabledInActive(wf: N8nWorkflow): string[];
 export declare function warnings(wf: N8nWorkflow): string[];
 export declare function describe(wf: N8nWorkflow): Description;

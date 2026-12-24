@@ -10,6 +10,9 @@ Source: `examples/workflows/daily-sales-report.json`
 | Tags | reports, sales |
 | Error workflow | [Error alert](error-alert.md) |
 
+> [!WARNING]
+> Disabled node in an active workflow (Old email report). Runs skip it without an error. Turn it on, or delete it if no longer needed.
+
 ## Flow
 
 ```mermaid

@@ -240,6 +240,12 @@ export function ownerFields(wf: N8nWorkflow): string[] {
   });
 }
 
+/** Disabled nodes of an active workflow: easy to forget, because runs skip them without an error. */
+export function disabledInActive(wf: N8nWorkflow): string[] {
+  if (!wf.active) return [];
+  return wf.nodes.filter((n) => n.disabled && !isStickyNote(n)).map((n) => n.name);
+}
+
 export function warnings(wf: N8nWorkflow): string[] {
   const out: string[] = [];
   const pinned = pinnedNodes(wf);
@@ -252,6 +258,12 @@ export function warnings(wf: N8nWorkflow): string[] {
   if (owner.length > 0) {
     out.push(
       `Owner data in the export (${owner.map((k) => `\`${k}\``).join(", ")}). It can hold user names and emails. Export without it or strip it before you commit.`,
+    );
+  }
+  const disabled = disabledInActive(wf);
+  if (disabled.length > 0) {
+    out.push(
+      `Disabled node${disabled.length === 1 ? "" : "s"} in an active workflow (${disabled.join(", ")}). Runs skip ${disabled.length === 1 ? "it" : "them"} without an error. Turn ${disabled.length === 1 ? "it" : "them"} on, or delete ${disabled.length === 1 ? "it" : "them"} if no longer needed.`,
     );
   }
   return out;

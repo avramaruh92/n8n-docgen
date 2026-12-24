@@ -138,6 +138,17 @@ test("warnings for pinned data and owner data, without their content", () => {
   assert.deepEqual(warnings(wf({ pinData: {}, shared: [] })), []);
 });
 
+test("warning for disabled nodes, only when the workflow is active", () => {
+  const nodes = [
+    { name: "Hook", type: "n8n-nodes-base.webhook" },
+    { name: "Alert", type: "n8n-nodes-base.slack", disabled: true },
+  ];
+  const ws = warnings(wf({ active: true, nodes }));
+  assert.equal(ws.length, 1);
+  assert.match(ws[0]!, /^Disabled node in an active workflow \(Alert\)/);
+  assert.deepEqual(warnings(wf({ active: false, nodes })), []);
+});
+
 test("mermaid: triggers as stadiums, IF labels, error outputs, AI sub-nodes, disabled nodes", () => {
   const w = wf({
     nodes: [

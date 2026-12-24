@@ -1,6 +1,6 @@
 // What the page shows, as plain data. No DOM here, so the tests run it in Node.
 
-import { describe, ownerFields, pinnedNodes, type CredentialInfo } from "../src/describe.ts";
+import { describe, disabledInActive, ownerFields, pinnedNodes, type CredentialInfo } from "../src/describe.ts";
 import { mermaid } from "../src/mermaid.ts";
 import { renderPage } from "../src/render.ts";
 import { isStickyNote, workflowsIn, type N8nWorkflow } from "../src/workflow.ts";
@@ -72,6 +72,13 @@ function handoverWarnings(wf: N8nWorkflow, handlesErrors: boolean, hasErrorWorkf
     out.push({
       title: "Owner data in the export",
       detail: `${owner.map((k) => `\`${k}\``).join(", ")} can hold user names and emails. Remove ${owner.length === 1 ? "it" : "them"} before you send the file.`,
+    });
+  }
+  const disabled = disabledInActive(wf);
+  if (disabled.length > 0) {
+    out.push({
+      title: `${disabled.length === 1 ? "1 disabled node" : `${disabled.length} disabled nodes`} in an active workflow`,
+      detail: `Runs skip ${disabled.join(", ")} without an error. Turn ${disabled.length === 1 ? "it" : "them"} on, or delete ${disabled.length === 1 ? "it" : "them"} if no longer needed.`,
     });
   }
   if (!hasErrorWorkflow && !handlesErrors) {
