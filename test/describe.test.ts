@@ -189,6 +189,25 @@ test("mermaid: triggers as stadiums, IF labels, error outputs, AI sub-nodes, dis
   );
 });
 
+test("mermaid: Loop Over Items says done and loop, in the order of its version", () => {
+  const arrows = (typeVersion: number, onError?: string) =>
+    mermaid(
+      wf({
+        nodes: [
+          { name: "Loop", type: "n8n-nodes-base.splitInBatches", typeVersion, onError },
+          { name: "A", type: "x.y" },
+          { name: "B", type: "x.y" },
+          { name: "C", type: "x.y" },
+        ],
+        connections: { Loop: { main: typeVersion === 1 ? [[{ node: "A" }]] : [[{ node: "A" }], [{ node: "B" }], ...(onError ? [[{ node: "C" }]] : [])] } },
+      }),
+    ).split("\n").filter((l) => l.includes("-->"));
+  assert.deepEqual(arrows(1), ["  n1 --> n2"]);
+  assert.deepEqual(arrows(2), ["  n1 -->|loop| n2", "  n1 -->|done| n3"]);
+  assert.deepEqual(arrows(3), ["  n1 -->|done| n2", "  n1 -->|loop| n3"]);
+  assert.deepEqual(arrows(3, "continueErrorOutput"), ["  n1 -->|done| n2", "  n1 -->|loop| n3", "  n1 -->|error| n4"]);
+});
+
 test("mermaid labels survive quotes, brackets and hashes", () => {
   const m = mermaid(wf({ nodes: [{ name: 'Say "hi" <b> #1 & `x`', type: "x.y" }] }));
   assert.ok(m.includes('n1["Say #quot;hi#quot; #lt;b#gt; #35;1 #amp; #96;x#96;"]'));

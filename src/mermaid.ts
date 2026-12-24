@@ -22,7 +22,9 @@ function edgeLabel(text: string): string {
   return text.replace(/[^\p{L}\p{N}_ ]+/gu, " ").trim() || "link";
 }
 
-function outputLabel(type: string, index: number, outputs: number, errorOutput: boolean): string {
+function outputLabel(type: string, version: number, index: number, outputs: number, errorOutput: boolean): string {
+  // Loop Over Items: version 2 has loop first, version 3 has done first. Version 1 has one output.
+  if (type === "splitInBatches" && version >= 2 && index < 2) return (index === 0) === (version >= 3) ? "done" : "loop";
   if (errorOutput && index === outputs - 1) return "error";
   if (type === "if") return index === 0 ? "true" : index === 1 ? "false" : String(index);
   if (type === "filter") return index === 0 ? "kept" : "discarded";
@@ -53,7 +55,7 @@ export function mermaid(wf: N8nWorkflow): string {
           const to = ids.get(target?.node);
           if (!to) continue;
           if (connType === "main") {
-            const label = outputLabel(type, index, outputs.length, n.onError === "continueErrorOutput");
+            const label = outputLabel(type, n.typeVersion ?? 1, index, outputs.length, n.onError === "continueErrorOutput");
             lines.push(label ? `  ${from} -->|${label}| ${to}` : `  ${from} --> ${to}`);
           } else {
             // AI sub-nodes (model, memory, tools) plug into their parent node.

@@ -61,7 +61,7 @@ flowchart LR
 
 Each page has:
 
-- **Flow**: a Mermaid diagram GitHub and GitLab render in place. Triggers are rounded, IF branches say true and false, error outputs say error, AI models, memory and tools hang off their agent with dotted lines, disabled nodes are dashed.
+- **Flow**: a Mermaid diagram GitHub and GitLab render in place. Triggers are rounded, IF branches say true and false, loops say loop and done, error outputs say error, AI models, memory and tools hang off their agent with dotted lines, disabled nodes are dashed.
 - **Triggers**: schedules in plain words (`Every week on Mon, Thu at 09:00`), cron expressions, webhook methods and paths, polling intervals, chat, form, error and sub-workflow triggers.
 - **Credentials**: name, type and the nodes that use them. Credential IDs are never read.
 - **Error workflow**: set or not, linked to its page when it lives in the same folder.
