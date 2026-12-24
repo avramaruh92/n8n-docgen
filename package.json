@@ -1,6 +1,6 @@
 {
   "name": "n8n-docgen",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Hand over an n8n workflow your client can understand: the flow diagram, what starts it and the credentials to create, from the exported JSON. Browser page, CLI and GitHub Action.",
   "license": "MIT",
   "author": "Avram Aruh",
@@ -51,7 +51,7 @@
     "cli"
   ],
   "dependencies": {
-    "pasteproof": "1.0.0"
+    "pasteproof": "1.1.1"
   },
   "devDependencies": {
     "@mermaid-js/diagram-flowchart": "13.0.0",

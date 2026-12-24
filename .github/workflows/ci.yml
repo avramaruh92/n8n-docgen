@@ -46,4 +46,4 @@ jobs:
           mode: write
           scrub: "true"
       - name: pasteproof scans the repo clean
-        uses: avramaruh92/pasteproof@v1.0.0
+        uses: avramaruh92/pasteproof@v1.1.1
